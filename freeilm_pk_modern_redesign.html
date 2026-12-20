@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FreeIlm.pk — Learn Smarter, Free Forever</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Lucide Icons via CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* Subtle dot-grid background inspired by Linear/Vercel */
+    .bg-grid-light {
+      background-image: radial-gradient(rgba(15, 23, 42, 0.08) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .dark .bg-grid-dark {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200 selection:bg-emerald-500/20 selection:text-emerald-700 dark:selection:text-emerald-300">
+
+  <!-- Toast Notification Container (No alert() used) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- 1. Sticky Glassmorphism Navigation Bar -->
+  <header class="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Brand Logo -->
+      <a href="#home" class="flex items-center gap-3 group shrink-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-indigo-600 flex items-center justify-center text-white shadow-md shadow-indigo-500/20 group-hover:scale-105 transition-transform">
+          <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+        </div>
+        <div class="leading-tight">
+          <span class="block text-lg font-extrabold tracking-tight text-slate-900 dark:text-white">
+            FreeIlm<span class="text-emerald-600 dark:text-emerald-400">.pk</span>
+          </span>
+          <span class="hidden sm:block text-[11px] font-medium text-slate-500 dark:text-slate-400">
+            Learn Smarter, Free Forever
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden lg:flex items-center gap-1 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="#home" class="px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/80 hover:text-slate-900 dark:hover:text-white transition">Home</a>
+        <a href="#classes" onclick="selectClass('9th')" class="px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/80 hover:text-slate-900 dark:hover:text-white transition">9th Class</a>
+        <a href="#classes" onclick="selectClass('10th')" class="px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/80 hover:text-slate-900 dark:hover:text-white transition">10th Class</a>
+        <a href="#classes" onclick="selectClass('11th')" class="px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/80 hover:text-slate-900 dark:hover:text-white transition">11th Class</a>
+        <a href="#classes" onclick="selectClass('12th')" class="px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/80 hover:text-slate-900 dark:hover:text-white transition">12th Class</a>
+        <a href="#past-papers" class="px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/80 hover:text-slate-900 dark:hover:text-white transition">Past Papers</a>
+        <a href="#results" class="px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/80 hover:text-slate-900 dark:hover:text-white transition">Results</a>
+      </nav>
+
+      <!-- Actions: Dark Mode & Mobile Menu -->
+      <div class="flex items-center gap-2">
+        <button
+          id="theme-toggle"
+          type="button"
+          aria-label="Toggle dark mode"
+          class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+        >
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
+        </button>
+
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-label="Open menu"
+          class="lg:hidden p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+        >
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 py-3 space-y-1 text-sm font-medium">
+      <a href="#home" class="mobile-link block px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">Home</a>
+      <a href="#classes" onclick="selectClass('9th')" class="mobile-link block px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">9th Class (SSC Part 1)</a>
+      <a href="#classes" onclick="selectClass('10th')" class="mobile-link block px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">10th Class (SSC Part 2)</a>
+      <a href="#classes" onclick="selectClass('11th')" class="mobile-link block px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">11th Class (FSc Part 1)</a>
+      <a href="#classes" onclick="selectClass('12th')" class="mobile-link block px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">12th Class (FSc Part 2)</a>
+      <a href="#past-papers" class="mobile-link block px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">Past Papers</a>
+      <a href="#results" class="mobile-link block px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">Board Results</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. Hero Section with Live Search -->
+    <section id="home" class="relative overflow-hidden border-b border-slate-200/70 dark:border-slate-800/70 bg-grid-light dark:bg-grid-dark">
+      <!-- Subtle Gradient Glow -->
+      <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[720px] h-[360px] rounded-full bg-gradient-to-tr from-emerald-400/20 via-indigo-400/20 to-transparent blur-3xl"></div>
+
+      <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-20 sm:pt-24 sm:pb-24 text-center">
+        <!-- Session Badge -->
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold border border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 mb-6">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          Updated for 2026–2027 Session • All Punjab &amp; Federal Boards
+        </div>
+
+        <!-- Headline -->
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.12] max-w-4xl mx-auto">
+          Every Note, Past Paper &amp; MCQ You Need —
+          <span class="bg-gradient-to-r from-emerald-600 to-indigo-600 dark:from-emerald-400 dark:to-indigo-400 bg-clip-text text-transparent">
+            Totally Free.
+          </span>
+        </h1>
+
+        <!-- Subtitle -->
+        <p class="mt-5 text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed">
+          Access solved exercises, chapter-wise PDF notes, MCQs, pairing schemes, date sheets, and board results for Class 9th, 10th, 11th, and 12th across Pakistan.
+        </p>
+
+        <!-- Functional Live Search Bar -->
+        <div class="mt-9 max-w-2xl mx-auto relative">
+          <div class="relative flex items-center">
+            <i data-lucide="search" class="w-5 h-5 text-slate-400 absolute left-4 pointer-events-none"></i>
+            <input
+              id="hero-search"
+              type="text"
+              autocomplete="off"
+              placeholder='Search "9th physics", "pairing scheme", "past papers", "math"...'
+              class="w-full pl-12 pr-24 py-4 rounded-2xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white placeholder-slate-400 shadow-lg shadow-slate-200/60 dark:shadow-none focus:outline-none focus:ring-2 focus:ring-indigo-500 transition text-sm sm:text-base"
+            />
+            <button
+              id="clear-search-btn"
+              type="button"
+              class="hidden absolute right-3 px-2.5 py-1.5 text-xs font-medium rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition"
+            >
+              Clear
+            </button>
+          </div>
+
+          <!-- Instant Search Results Dropdown -->
+          <div
+            id="search-results"
+            class="hidden absolute left-0 right-0 mt-2 text-left rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-2xl max-h-80 overflow-y-auto z-30 divide-y divide-slate-100 dark:divide-slate-800"
+          ></div>
+        </div>
+
+        <!-- Quick-Jump Pills -->
+        <div class="mt-6 flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm font-medium">
+          <span class="text-slate-500 dark:text-slate-400 mr-1">Popular:</span>
+          <a href="#classes" onclick="selectClass('9th')" class="px-3.5 py-1.5 rounded-full border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 hover:border-indigo-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition">9th Class</a>
+          <a href="#classes" onclick="selectClass('10th')" class="px-3.5 py-1.5 rounded-full border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 hover:border-indigo-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition">10th Class</a>
+          <a href="#classes" onclick="selectClass('11th')" class="px-3.5 py-1.5 rounded-full border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 hover:border-indigo-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition">11th Class</a>
+          <a href="#classes" onclick="selectClass('12th')" class="px-3.5 py-1.5 rounded-full border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 hover:border-indigo-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition">12th Class</a>
+          <a href="#past-papers" class="px-3.5 py-1.5 rounded-full border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 hover:border-emerald-500 hover:text-emerald-600 dark:hover:text-emerald-400 transition">Past Papers</a>
+          <a href="#quick-tools" class="px-3.5 py-1.5 rounded-full border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 hover:border-emerald-500 hover:text-emerald-600 dark:hover:text-emerald-400 transition">Pairing Schemes</a>
+          <a href="#quick-tools" class="px-3.5 py-1.5 rounded-full border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 hover:border-emerald-500 hover:text-emerald-600 dark:hover:text-emerald-400 transition">Date Sheets</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Features / Stats Strip -->
+    <section class="border-b border-slate-200/70 dark:border-slate-800/70 bg-white dark:bg-slate-900/40">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+        <div>
+          <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">500+</div>
+          <div class="text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400 mt-1">Free PDF Notes</div>
+        </div>
+        <div>
+          <div class="text-2xl sm:text-3xl font-extrabold text-emerald-600 dark:text-emerald-400">10+</div>
+          <div class="text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400 mt-1">Punjab &amp; Federal Boards</div>
+        </div>
+        <div>
+          <div class="text-2xl sm:text-3xl font-extrabold text-indigo-600 dark:text-indigo-400">100%</div>
+          <div class="text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400 mt-1">Free Access Forever</div>
+        </div>
+        <div>
+          <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">2026–27</div>
+          <div class="text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400 mt-1">Updated Syllabus</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Interactive Class Hub (Tabbed / Card Interface) -->
+    <section id="classes" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Study Material</span>
+          <h2 class="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white mt-1">Choose Your Class</h2>
+          <p class="text-slate-600 dark:text-slate-400 mt-2 text-sm sm:text-base">
+            Select a class below to explore chapter-wise PDF notes, solved MCQs, short &amp; long questions, and past papers.
+          </p>
+        </div>
+      </div>
+
+      <!-- Four Primary Class Cards -->
+      <div id="class-tabs" class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+        <!-- Rendered dynamically by JS -->
+      </div>
+
+      <!-- Subject Explorer Header -->
+      <div class="flex items-center justify-between mb-6 pb-3 border-b border-slate-200 dark:border-slate-800">
+        <h3 id="active-class-title" class="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+          <i data-lucide="book-open" class="w-5 h-5 text-emerald-500"></i>
+          9th Class Subjects (SSC Part 1)
+        </h3>
+        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+          9 Subjects Available
+        </span>
+      </div>
+
+      <!-- Subjects Grid -->
+      <div id="subjects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- 4. Quick Tools Grid (Pairing Schemes, Date Sheets, Results Checker) -->
+    <section id="quick-tools" class="border-y border-slate-200/70 dark:border-slate-800/70 bg-slate-100/70 dark:bg-slate-900/40 py-16 sm:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-10">
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Essential Resources</span>
+          <h2 class="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white mt-1">Quick Student Tools</h2>
+          <p class="text-slate-600 dark:text-slate-400 mt-2 text-sm sm:text-base">
+            Everything else you need from FreeIlm.pk—pairing schemes, latest exam schedules, and instant board result links.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Pairing Schemes Card -->
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 flex flex-col justify-between shadow-sm hover:shadow-md transition">
+            <div>
+              <div class="w-11 h-11 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-4">
+                <i data-lucide="layout-grid" class="w-5 h-5"></i>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">Pairing Schemes (2026)</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">
+                Download official board paper pairing schemes for all science and arts subjects across Punjab Boards.
+              </p>
+              <div class="mt-5 grid grid-cols-2 gap-2">
+                <button onclick="openResourceModal('9th Class', 'All Subjects', 'Pairing Scheme 2026')" class="px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 hover:border-indigo-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition text-left flex items-center justify-between">
+                  9th Class <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                </button>
+                <button onclick="openResourceModal('10th Class', 'All Subjects', 'Pairing Scheme 2026')" class="px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 hover:border-indigo-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition text-left flex items-center justify-between">
+                  10th Class <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                </button>
+                <button onclick="openResourceModal('11th Class', 'All Subjects', 'Pairing Scheme 2026')" class="px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 hover:border-indigo-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition text-left flex items-center justify-between">
+                  11th Class <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                </button>
+                <button onclick="openResourceModal('12th Class', 'All Subjects', 'Pairing Scheme 2026')" class="px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 hover:border-indigo-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition text-left flex items-center justify-between">
+                  12th Class <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Date Sheets Card -->
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 flex flex-col justify-between shadow-sm hover:shadow-md transition">
+            <div>
+              <div class="w-11 h-11 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-4">
+                <i data-lucide="calendar-days" class="w-5 h-5"></i>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">Date Sheets</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">
+                Stay updated with the latest Matric &amp; Inter annual and supplementary examination schedules.
+              </p>
+              <div class="mt-5 space-y-2">
+                <button onclick="openResourceModal('Matric (9th & 10th)', 'Annual Exams', 'Date Sheet 2026')" class="w-full px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-slate-50 dark:bg-slate-800/70 hover:bg-emerald-50 dark:hover:bg-emerald-500/10 border border-slate-200/80 dark:border-slate-700/80 flex items-center justify-between transition">
+                  <span>Matric Annual Date Sheet 2026</span>
+                  <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-[10px]">Confirmed</span>
+                </button>
+                <button onclick="openResourceModal('Inter (11th & 12th)', 'Annual Exams', 'Date Sheet 2026')" class="w-full px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-slate-50 dark:bg-slate-800/70 hover:bg-emerald-50 dark:hover:bg-emerald-500/10 border border-slate-200/80 dark:border-slate-700/80 flex items-center justify-between transition">
+                  <span>Inter (FSc/FA/ICS) Date Sheet 2026</span>
+                  <span class="px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 text-[10px]">Updated</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Board Results Checker Card -->
+          <div id="results" class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm hover:shadow-md transition">
+            <div class="w-11 h-11 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center mb-4">
+              <i data-lucide="award" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white">Board Results Checker</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1.5">
+              Select your board &amp; class to get the direct official result portal status.
+            </p>
+
+            <div class="mt-4 space-y-3">
+              <div>
+                <label for="board-select" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Select Board</label>
+                <select id="board-select" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                  <option value="BISE Faisalabad">BISE Faisalabad</option>
+                  <option value="BISE Lahore">BISE Lahore</option>
+                  <option value="BISE Multan">BISE Multan</option>
+                  <option value="BISE Rawalpindi">BISE Rawalpindi</option>
+                  <option value="BISE Gujranwala">BISE Gujranwala</option>
+                  <option value="BISE Sargodha">BISE Sargodha</option>
+                  <option value="BISE Bahawalpur">BISE Bahawalpur</option>
+                  <option value="BISE Sahiwal">BISE Sahiwal</option>
+                  <option value="BISE DG Khan">BISE DG Khan</option>
+                  <option value="Federal Board (FBISE)">Federal Board (FBISE)</option>
+                </select>
+              </div>
+              <div>
+                <label for="result-class-select" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Select Class</label>
+                <select id="result-class-select" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                  <option value="9th Class">9th Class (SSC Part 1)</option>
+                  <option value="10th Class">10th Class (SSC Part 2)</option>
+                  <option value="11th Class">11th Class (HSSC Part 1)</option>
+                  <option value="12th Class">12th Class (HSSC Part 2)</option>
+                </select>
+              </div>
+              <button
+                type="button"
+                onclick="checkBoardResult()"
+                class="w-full py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-emerald-600 hover:from-indigo-500 hover:to-emerald-500 text-white text-sm font-semibold shadow-sm transition"
+              >
+                Check Result Status
+              </button>
+              <div id="result-status-box" class="hidden p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-xs text-emerald-800 dark:text-emerald-200"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Past Papers Archive + Latest Updates -->
+    <section id="past-papers" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+        <!-- Past Papers Archive (2 Columns on Desktop) -->
+        <div class="lg:col-span-2">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">5-Year Archive</span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white mt-1">Past Papers Archive</h2>
+            </div>
+
+            <!-- Filters -->
+            <div class="flex items-center gap-2">
+              <select id="pp-class-filter" onchange="renderPastPapers()" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <option value="All">All Classes</option>
+                <option value="9th">9th Class</option>
+                <option value="10th">10th Class</option>
+                <option value="11th">11th Class</option>
+                <option value="12th">12th Class</option>
+              </select>
+              <select id="pp-year-filter" onchange="renderPastPapers()" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <option value="All">All Years</option>
+                <option value="2025">2025</option>
+                <option value="2024">2024</option>
+                <option value="2023">2023</option>
+                <option value="2022">2022</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="past-papers-list" class="space-y-3">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- 5. Latest Updates & News Feed -->
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Announcements</span>
+          <h2 class="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white mt-1 mb-6">Latest Updates</h2>
+
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 divide-y divide-slate-100 dark:divide-slate-800 overflow-hidden shadow-sm">
+            <div class="p-4 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
+              <div class="flex items-center gap-2 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 mb-1">
+                <span class="px-2 py-0.5 rounded-full bg-emerald-500/10">NEW</span>
+                <span>Dec 18, 2026</span>
+              </div>
+              <h4 class="text-sm font-bold text-slate-900 dark:text-white">9th &amp; 10th Class Pairing Scheme Updated</h4>
+              <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Revised chapter weightage for Physics, Chemistry, Biology, and Mathematics uploaded for all Punjab Boards.</p>
+            </div>
+
+            <div class="p-4 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
+              <div class="flex items-center gap-2 text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 mb-1">
+                <span class="px-2 py-0.5 rounded-full bg-indigo-500/10">SCHEDULE</span>
+                <span>Dec 12, 2026</span>
+              </div>
+              <h4 class="text-sm font-bold text-slate-900 dark:text-white">BISE Punjab Annual Exam Schedule 2026</h4>
+              <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Tentative dates for Matric and Intermediate annual examinations announced across 9 Punjab boards.</p>
+            </div>
+
+            <div class="p-4 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
+              <div class="flex items-center gap-2 text-[11px] font-semibold text-amber-600 dark:text-amber-400 mb-1">
+                <span class="px-2 py-0.5 rounded-full bg-amber-500/10">NOTES</span>
+                <span>Dec 05, 2026</span>
+              </div>
+              <h4 class="text-sm font-bold text-slate-900 dark:text-white">11th &amp; 12th Smart Notes Added (PDF)</h4>
+              <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">High-yield short questions, solved numericals, and MCQs for FSc Pre-Medical, Pre-Engineering &amp; ICS.</p>
+            </div>
+
+            <div class="p-4 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
+              <div class="flex items-center gap-2 text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">
+                <span class="px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800">ARCHIVE</span>
+                <span>Nov 28, 2026</span>
+              </div>
+              <h4 class="text-sm font-bold text-slate-900 dark:text-white">5-Year Solved Past Papers Uploaded</h4>
+              <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Downloadable PDF past papers with marking keys for BISE Lahore, Faisalabad, Multan &amp; FBISE.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. Comprehensive Footer -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+      <!-- About -->
+      <div>
+        <a href="#home" class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-indigo-600 flex items-center justify-center text-white">
+            <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+          </div>
+          <span class="text-lg font-extrabold tracking-tight text-slate-900 dark:text-white">
+            FreeIlm<span class="text-emerald-600 dark:text-emerald-400">.pk</span>
+          </span>
+        </a>
+        <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+          Pakistan's trusted free educational platform providing solved notes, MCQs, past papers, pairing schemes, and date sheets for Matric and Intermediate students.
+        </p>
+      </div>
+
+      <!-- Quick Links -->
+      <div>
+        <h4 class="text-sm font-bold text-slate-900 dark:text-white mb-3">Quick Links</h4>
+        <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+          <li><a href="#classes" onclick="selectClass('9th')" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">9th Class Notes</a></li>
+          <li><a href="#classes" onclick="selectClass('10th')" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">10th Class Notes</a></li>
+          <li><a href="#classes" onclick="selectClass('11th')" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">11th Class (FSc Part 1)</a></li>
+          <li><a href="#classes" onclick="selectClass('12th')" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">12th Class (FSc Part 2)</a></li>
+          <li><a href="#past-papers" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">Past Papers &amp; Guess Papers</a></li>
+          <li><a href="#quick-tools" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">Pairing Schemes 2026</a></li>
+        </ul>
+      </div>
+
+      <!-- Boards -->
+      <div>
+        <h4 class="text-sm font-bold text-slate-900 dark:text-white mb-3">Supported Boards</h4>
+        <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+          <li><a href="#results" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition">BISE Faisalabad</a></li>
+          <li><a href="#results" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition">BISE Lahore</a></li>
+          <li><a href="#results" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition">BISE Multan &amp; Bahawalpur</a></li>
+          <li><a href="#results" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition">BISE Rawalpindi &amp; Sargodha</a></li>
+          <li><a href="#results" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition">Federal Board (FBISE)</a></li>
+        </ul>
+      </div>
+
+      <!-- Legal / Info -->
+      <div>
+        <h4 class="text-sm font-bold text-slate-900 dark:text-white mb-3">Information</h4>
+        <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+          <li><button onclick="showToast('About FreeIlm.pk: Helping students learn for free since 2016.')" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">About Us</button></li>
+          <li><button onclick="showToast('Contact us at support@freeilm.pk for notes requests.')" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">Contact Us</button></li>
+          <li><button onclick="showToast('Privacy Policy: We never collect unnecessary personal data.')" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">Privacy Policy</button></li>
+          <li><button onclick="showToast('Disclaimer: All PDF resources are shared for educational purposes.')" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">Disclaimer</button></li>
+          <li><button onclick="showToast('Terms of Service: Free for personal and classroom study.')" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">Terms of Service</button></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="border-t border-slate-200 dark:border-slate-800 py-5 px-4 text-center text-xs text-slate-500 dark:text-slate-400">
+      © 2026 FreeIlm.pk — Redesigned Edition. Built for Pakistani students with ❤️
+    </div>
+  </footer>
+
+  <!-- Interactive Resource Preview Modal -->
+  <div id="resource-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+    <div class="relative w-full max-w-lg rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xl overflow-hidden animate-fade-in">
+      <!-- Modal Header -->
+      <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex items-start justify-between gap-4">
+        <div>
+          <span id="modal-badge" class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 mb-1">
+            Resource Preview
+          </span>
+          <h3 id="modal-title" class="text-lg font-bold text-slate-900 dark:text-white">9th Class Physics — Notes (PDF)</h3>
+        </div>
+        <button onclick="closeResourceModal()" aria-label="Close modal" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-6 space-y-4">
+        <p class="text-sm text-slate-600 dark:text-slate-400">
+          Select a chapter below to view online or download the complete solved PDF file directly to your device.
+        </p>
+
+        <div id="modal-chapters" class="space-y-2 max-h-60 overflow-y-auto pr-1">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-6 py-4 border-t border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/80 flex flex-col sm:flex-row gap-2 justify-end">
+        <button onclick="closeResourceModal()" class="px-4 py-2 rounded-xl text-sm font-semibold border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          Close
+        </button>
+        <button onclick="downloadFullPdf()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white flex items-center justify-center gap-2 transition">
+          <i data-lucide="download" class="w-4 h-4"></i>
+          Download Complete PDF
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Application Logic -->
+  <script>
+    // Class Metadata
+    const CLASSES = [
+      { id: '9th', name: '9th Class', sub: 'SSC Part 1', color: 'emerald', badge: 'Matric' },
+      { id: '10th', name: '10th Class', sub: 'SSC Part 2', color: 'indigo', badge: 'Matric' },
+      { id: '11th', name: '11th Class', sub: 'HSSC / FSc Part 1', color: 'sky', badge: 'Inter' },
+      { id: '12th', name: '12th Class', sub: 'HSSC / FSc Part 2', color: 'violet', badge: 'Inter' },
+    ];
+
+    // Subjects Available per Class
+    const SUBJECTS = [
+      { name: 'Mathematics', icon: 'calculator', desc: 'Solved exercises, theorems, definitions & review MCQs.' },
+      { name: 'Physics', icon: 'atom', desc: 'Chapter notes, solved numericals, formulas & short Qs.' },
+      { name: 'Chemistry', icon: 'flask-conical', desc: 'Equations, solved exercises, MCQs & practical notes.' },
+      { name: 'Computer Science', icon: 'cpu', desc: 'Programming examples, flowcharts, MCQs & long Qs.' },
+      { name: 'Biology', icon: 'dna', desc: 'Labeled diagrams, short questions, MCQs & chapter summaries.' },
+      { name: 'English', icon: 'book-a', desc: 'Translations, summaries, essays, letters & grammar.' },
+      { name: 'Urdu', icon: 'pen-tool', desc: 'Khulasay, tashreeh, mazameen, darkhwast & objective.' },
+      { name: 'Islamiat', icon: 'moon-star', desc: 'Quranic verses, Ahadith, solved exercises & MCQs.' },
+      { name: 'Pakistan Studies', icon: 'landmark', desc: 'Historical timelines, short & long questions, solved MCQs.' },
+    ];
+
+    // Past Papers Mock Data
+    const PAST_PAPERS = [
+      { class: '9th', subject: 'Physics', board: 'BISE Lahore & Faisalabad', year: '2025', type: 'Solved' },
+      { class: '9th', subject: 'Mathematics', board: 'All Punjab Boards', year: '2024', type: 'Solved' },
+      { class: '10th', subject: 'Chemistry', board: 'BISE Multan & Gujranwala', year: '2025', type: 'Solved' },
+      { class: '10th', subject: 'English', board: 'BISE Faisalabad', year: '2023', type: 'Unsolved' },
+      { class: '11th', subject: 'Physics', board: 'Federal Board (FBISE)', year: '2025', type: 'Solved' },
+      { class: '11th', subject: 'Computer Science', board: 'BISE Lahore', year: '2024', type: 'Solved' },
+      { class: '12th', subject: 'Biology', board: 'BISE Rawalpindi', year: '2024', type: 'Solved' },
+      { class: '12th', subject: 'Mathematics', board: 'All Punjab Boards', year: '2022', type: 'Unsolved' },
+    ];
+
+    let activeClass = '9th';
+    let currentModalLabel = '';
+
+    // Initialize Dark Mode Preference
+    const themeToggle = document.getElementById('theme-toggle');
+    if (
+      localStorage.getItem('freeilm-theme') === 'dark' ||
+      (!localStorage.getItem('freeilm-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)
+    ) {
+      document.documentElement.classList.add('dark');
+    }
+
+    themeToggle.addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('freeilm-theme', isDark ? 'dark' : 'light');
+      showToast(isDark ? 'Dark mode enabled' : 'Light mode enabled');
+    });
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-link').forEach((link) => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Render Class Tabs
+    function renderClassTabs() {
+      const container = document.getElementById('class-tabs');
+      container.innerHTML = CLASSES.map((cls) => {
+        const isActive = cls.id === activeClass;
+        return `
+          <button
+            type="button"
+            onclick="selectClass('${cls.id}')"
+            class="text-left p-5 rounded-2xl border transition-all duration-200 ${
+              isActive
+                ? 'border-indigo-500 bg-indigo-500/10 dark:bg-indigo-500/15 shadow-md shadow-indigo-500/10 ring-1 ring-indigo-500'
+                : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-slate-300 dark:hover:border-slate-700 hover:-translate-y-0.5'
+            }"
+          >
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${
+                isActive
+                  ? 'bg-indigo-600 text-white'
+                  : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400'
+              }">${cls.badge}</span>
+              <i data-lucide="chevron-right" class="w-4 h-4 ${isActive ? 'text-indigo-600 dark:text-indigo-400' : 'text-slate-400'}"></i>
+            </div>
+            <div class="text-lg font-extrabold text-slate-900 dark:text-white">${cls.name}</div>
+            <div class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-0.5">${cls.sub}</div>
+          </button>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    // Select Active Class
+    function selectClass(classId) {
+      activeClass = classId;
+      const cls = CLASSES.find((c) => c.id === classId);
+      document.getElementById('active-class-title').innerHTML = `
+        <i data-lucide="book-open" class="w-5 h-5 text-emerald-500"></i>
+        ${cls.name} Subjects (${cls.sub})
+      `;
+      renderClassTabs();
+      renderSubjects();
+    }
+
+    // Render Subjects Grid
+    function renderSubjects() {
+      const grid = document.getElementById('subjects-grid');
+      const resources = ['Notes (PDF)', 'MCQs', 'Short Qs', 'Long Qs / Num.', 'Past Papers'];
+
+      grid.innerHTML = SUBJECTS.map((subj) => `
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-indigo-500/40 transition-all duration-200">
+          <div>
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+                <i data-lucide="${subj.icon}" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-slate-900 dark:text-white leading-tight">${subj.name}</h4>
+                <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">${activeClass} Class</span>
+              </div>
+            </div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
+              ${subj.desc}
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            ${resources.map((res) => `
+              <button
+                type="button"
+                onclick="openResourceModal('${activeClass} Class', '${subj.name}', '${res}')"
+                class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-800/70 text-slate-700 dark:text-slate-300 hover:bg-indigo-600 hover:text-white hover:border-indigo-600 dark:hover:bg-indigo-600 transition"
+              >
+                ${res}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    // Render Filterable Past Papers
+    function renderPastPapers() {
+      const classFilter = document.getElementById('pp-class-filter').value;
+      const yearFilter = document.getElementById('pp-year-filter').value;
+      const list = document.getElementById('past-papers-list');
+
+      const filtered = PAST_PAPERS.filter((item) => {
+        const matchClass = classFilter === 'All' || item.class === classFilter;
+        const matchYear = yearFilter === 'All' || item.year === yearFilter;
+        return matchClass && matchYear;
+      });
+
+      if (filtered.length === 0) {
+        list.innerHTML = `
+          <div class="p-8 text-center rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 text-sm text-slate-500 dark:text-slate-400">
+            No past papers match the selected filter. Try selecting "All Years".
+          </div>
+        `;
+        return;
+      }
+
+      list.innerHTML = filtered.map((pp) => `
+        <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:border-emerald-500/50 transition shadow-sm">
+          <div class="flex items-center gap-3.5">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+              <i data-lucide="file-text" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h4 class="text-sm font-bold text-slate-900 dark:text-white">${pp.class} Class ${pp.subject} — ${pp.year}</h4>
+              <p class="text-xs text-slate-500 dark:text-slate-400">${pp.board} • <span class="${pp.type === 'Solved' ? 'text-emerald-600 dark:text-emerald-400 font-semibold' : ''}">${pp.type}</span></p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onclick="openResourceModal('${pp.class} Class', '${pp.subject}', 'Past Paper ${pp.year} (${pp.type})')"
+            class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-emerald-600 hover:text-white transition inline-flex items-center justify-center gap-1.5 shrink-0"
+          >
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            Download PDF
+          </button>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    // Live Instant Search Logic
+    const searchInput = document.getElementById('hero-search');
+    const searchResults = document.getElementById('search-results');
+    const clearSearchBtn = document.getElementById('clear-search-btn');
+
+    const searchableItems = [
+      { title: 'Pairing Scheme 2026 (9th, 10th, 11th, 12th)', cat: 'Tool', action: () => openResourceModal('All Classes', 'All Subjects', 'Pairing Scheme 2026') },
+      { title: 'Date Sheets 2026 (Matric & Inter)', cat: 'Schedule', action: () => openResourceModal('Matric & Inter', 'Annual Exams', 'Date Sheet 2026') },
+      { title: 'Board Results Checker (BISE Punjab & FBISE)', cat: 'Results', action: () => document.getElementById('results').scrollIntoView({ behavior: 'smooth' }) },
+      { title: '5-Year Past Papers Archive', cat: 'Archive', action: () => document.getElementById('past-papers').scrollIntoView({ behavior: 'smooth' }) },
+    ];
+
+    CLASSES.forEach((cls) => {
+      SUBJECTS.forEach((subj) => {
+        searchableItems.push({
+          title: `${cls.name} ${subj.name} — Notes, MCQs & Past Papers`,
+          cat: cls.name,
+          action: () => openResourceModal(cls.name, subj.name, 'Notes (PDF)'),
+        });
+      });
+    });
+
+    searchInput.addEventListener('input', (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      if (!q) {
+        searchResults.classList.add('hidden');
+        clearSearchBtn.classList.add('hidden');
+        return;
+      }
+      clearSearchBtn.classList.remove('hidden');
+
+      const matches = searchableItems.filter((item) => item.title.toLowerCase().includes(q)).slice(0, 7);
+      if (matches.length === 0) {
+        searchResults.innerHTML = `<div class="p-4 text-sm text-slate-500 text-center">No results found for "${q}". Try "9th physics" or "pairing scheme".</div>`;
+      } else {
+        searchResults.innerHTML = matches.map((m, idx) => `
+          <button
+            type="button"
+            data-idx="${idx}"
+            class="search-hit w-full px-4 py-3 flex items-center justify-between gap-3 hover:bg-slate-50 dark:hover:bg-slate-800/70 transition text-left"
+          >
+            <div class="text-sm font-medium text-slate-900 dark:text-white">${m.title}</div>
+            <span class="shrink-0 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-400">${m.cat}</span>
+          </button>
+        `).join('');
+
+        searchResults.querySelectorAll('.search-hit').forEach((btn, idx) => {
+          btn.addEventListener('click', () => {
+            matches[idx].action();
+            searchResults.classList.add('hidden');
+          });
+        });
+      }
+      searchResults.classList.remove('hidden');
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      searchResults.classList.add('hidden');
+      clearSearchBtn.classList.add('hidden');
+      searchInput.focus();
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!searchInput.contains(e.target) && !searchResults.contains(e.target)) {
+        searchResults.classList.add('hidden');
+      }
+    });
+
+    // Interactive Resource Modal
+    function openResourceModal(clsName, subjectName, resourceType) {
+      currentModalLabel = `${clsName} ${subjectName} — ${resourceType}`;
+      document.getElementById('modal-badge').textContent = resourceType;
+      document.getElementById('modal-title').textContent = `${clsName} ${subjectName}`;
+
+      const chapters = [
+        'Chapter 1: Fundamental Concepts & Solved Exercise',
+        'Chapter 2: Core Principles, Definitions & MCQs',
+        'Chapter 3: Important Short Questions & Numericals',
+        'Chapter 4: Long Questions & Board Past Paper Hints',
+        'Chapter 5: Quick Revision Sheet & Formula Summary',
+      ];
+
+      document.getElementById('modal-chapters').innerHTML = chapters.map((ch) => `
+        <div class="flex items-center justify-between gap-3 p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/50">
+          <div class="text-xs font-medium text-slate-700 dark:text-slate-200">${ch}</div>
+          <button
+            type="button"
+            onclick="showToast('Downloading ${ch.split(':')[0]} PDF...')"
+            class="shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 hover:border-indigo-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition"
+          >
+            PDF
+          </button>
+        </div>
+      `).join('');
+
+      document.getElementById('resource-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeResourceModal() {
+      document.getElementById('resource-modal').classList.add('hidden');
+    }
+
+    function downloadFullPdf() {
+      showToast(`Preparing complete PDF: ${currentModalLabel}`);
+      closeResourceModal();
+    }
+
+    // Board Result Checker Mock Interaction
+    function checkBoardResult() {
+      const board = document.getElementById('board-select').value;
+      const cls = document.getElementById('result-class-select').value;
+      const box = document.getElementById('result-status-box');
+      box.classList.remove('hidden');
+      box.innerHTML = `
+        <strong>${board} (${cls}):</strong> Official result portal is active. Results can be checked via Roll Number or SMS gazette code on the official board website.
+      `;
+      showToast(`Fetched status for ${board} — ${cls}`);
+    }
+
+    // Toast Helper
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'pointer-events-auto px-4 py-3 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-semibold shadow-xl border border-slate-800 dark:border-slate-200 transition-all duration-300';
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    // Initial Render
+    renderClassTabs();
+    renderSubjects();
+    renderPastPapers();
+    lucide.createIcons();
+  </script>
+</body>
+</html>
